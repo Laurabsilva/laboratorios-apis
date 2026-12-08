@@ -1,13 +1,14 @@
-
 // 1. CAPTURA DOS ELEMENTOS DO DOM
 const form = document.getElementById('formulario-endereco');
 const campoCep = document.getElementById('campo-cep');
+const botaoBuscar = document.getElementById('botao-buscar');
 const mensagemStatus = document.getElementById('mensagem-status');
 const campoLogradouro = document.getElementById('campo-logradouro');
 const campoBairro = document.getElementById('campo-bairro');
 const campoCidade = document.getElementById('campo-cidade');
 const campoEstado = document.getElementById('campo-estado');
 const campoNumero = document.getElementById('campo-numero');
+const botaoConcluir = document.querySelector('.botao-sucesso');
 
 // 2. ESCUTA DO EVENTO DE SUBMISSÃO
 form.addEventListener('submit', async (evento) => {
@@ -26,6 +27,9 @@ form.addEventListener('submit', async (evento) => {
     }
 
     const url = `https://viacep.com.br/ws/${cepLimpo}/json/`;
+
+    // Desafio 2
+    botaoBuscar.disabled = true;
 
     try {
         exibirMensagem('Consultando CEP nos servidores...', 'carregando');
@@ -59,7 +63,29 @@ form.addEventListener('submit', async (evento) => {
         exibirMensagem('Não foi possível consultar o CEP. Verifique sua conexão e tente novamente.', 'erro');
 
         limparCamposEndereco();
+    } finally {
+        // Desafio 2
+        botaoBuscar.disabled = false;
     }
+});
+
+// Desafio 1
+campoCep.addEventListener('input', () => {
+    const numeros = campoCep.value.replace(/\D/g, '');
+
+    if (numeros.length > 5) {
+        campoCep.value = numeros.slice(0, 5) + '-' + numeros.slice(5);
+    }
+});
+
+// Desafio 3
+botaoConcluir.addEventListener('click', () => {
+    if (campoLogradouro.value === '' || campoNumero.value === '') {
+        alert('Preencha o CEP e o número.');
+        return;
+    }
+
+    alert('Cadastro concluído! ' + campoLogradouro.value + ', ' + campoNumero.value + ' - ' + campoCidade.value + '/' + campoEstado.value);
 });
 
 // Limpa os campos de endereço
